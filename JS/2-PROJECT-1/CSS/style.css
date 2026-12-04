@@ -1,0 +1,62 @@
+body {
+    background-image: url("../IMG/background.jpg");
+    background-color: lightpink;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: absolute;
+    inset: 0px;
+    backdrop-filter: blur(4px);
+    z-index: -1;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background-color: #fff7a7;
+    display: flex; 
+    align-items: center; 
+    padding: 10px 20px; 
+    gap: 30px; 
+}
+
+.navbox {
+    display: flex; 
+    gap: 15px; 
+}
+
+.logo {
+    padding: 5px;
+}
+
+a {
+    text-decoration: none;
+    color: #02ACA4;
+}
+main {
+    text-align: center;
+    background-color: rgb(233, 233, 233);
+    opacity: 0.9;
+    border-radius: 12px;
+    margin-left: 15%;
+    margin-right: 15%;
+    flex: 1;
+}
+
+h1 {
+    opacity: 1;
+    color: #f3b6cf;
+}
+
+footer {
+    text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+    }
+
+    .special:hover {
+        color: red;
+    }

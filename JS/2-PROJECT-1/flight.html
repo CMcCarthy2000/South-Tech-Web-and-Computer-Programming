@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Adopt a pet</title>
+        <link rel="stylesheet" href="CSS/style.css">
+    </head>
+
+<audio id="randomPlayer"  loop></audio>
+
+<script>
+  const tracks = [
+    "SOUND/track1.mp3",
+    "SOUND/track2.m4a",
+    "SOUND/track3.m4a",
+    "SOUND/track4.m4a"
+  ];
+
+  const player = document.getElementById("randomPlayer");
+  const randomTrack = tracks[Math.floor(Math.random() * tracks.length)];
+  player.src = randomTrack;
+
+  // Print the exact full path Firefox is looking for in the Console
+  console.log("Trying to load:", player.src);
+
+  player.play().catch(() => {
+    const startAudio = () => {
+      player.play();
+      document.removeEventListener("click", startAudio);
+      document.removeEventListener("keydown", startAudio);
+    };
+
+    document.addEventListener("click", startAudio);
+    document.addEventListener("keydown", startAudio);
+  });
+</script>
+
+
+    <body>
+        <header>
+            <img src="IMG/logo.png" height="70" alt="Logo" class="logo">
+            <nav class="navbox">
+                <a href="index.html">Home</a>
+                <a href="land.html">Pets for Earth Ponies</a>
+                <a href="flight.html">Pets for Pegasi</a>
+                <a href="misc.html">Every other type of pet</a>
+            </nav>
+        </header>
+        <main>
+            <h1>Adopt a pet</h1>
+        </main>
+
+        <footer>
+            <a href="special.html" class="special">DO NOT CLICk</a>
+        </footer>
+    </body>
+</html>

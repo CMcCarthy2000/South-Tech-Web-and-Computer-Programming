@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Change Calculator</title>
+</head>
+<body>
+
+  <h1>Change Calculator</h1>
+
+  <script>
+    let amount = prompt("Enter the amount of money:");
+    let money = Number(amount);
+
+    while (amount === null || amount.trim() === "" || isNaN(money) || money < 0) {
+      amount = prompt("Please enter a valid, non-negative amount of money:");
+      money = Number(amount);
+    }
+
+    let cents = Math.round(money * 100);
+    let quarters = Math.floor(cents / 25);
+    cents = cents % 25;
+
+    let dimes = Math.floor(cents / 10);
+    cents = cents % 10;
+
+    let nickels = Math.floor(cents / 5);
+    let pennies = cents % 5;
+
+    document.write("<p>" + amount + " will convert to:</p>");
+    document.write("<p>" + quarters + " Quarters</p>");
+    document.write("<p>" + dimes + " Dime" + (dimes === 1 ? "" : "s") + "</p>");
+    document.write("<p>" + nickels + " Nickels</p>");
+    document.write("<p>" + pennies + " Pennies</p>");
+  </script>
+
+</body>
+</html>

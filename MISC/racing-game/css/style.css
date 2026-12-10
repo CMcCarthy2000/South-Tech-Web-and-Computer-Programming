@@ -1,0 +1,714 @@
+:root {
+  --bg-panel: rgba(10, 13, 19, 0.84);
+  --bg-card: rgba(20, 25, 35, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --accent: #f59e0b;
+  --accent-bright: #fbbf24;
+  --gta-green: #4ade80;
+  --gta-blue: #38bdf8;
+  --gta-yellow: #facc15;
+  --gta-magenta: #e879f9;
+  --danger: #ef4444;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07090f;
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- GARAGE / MAIN MENU OVERLAY ---------- */
+#menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 26px 32px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 8, 14, 0.90) 0%, rgba(6, 8, 14, 0.40) 48%, rgba(6, 8, 14, 0.12) 100%);
+}
+
+.menu-sidebar {
+  width: 430px;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: auto;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.brand-header {
+  border-left: 4px solid var(--gta-green);
+  padding-left: 14px;
+}
+
+.brand-tag {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--gta-green);
+  text-transform: uppercase;
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.panel-card {
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 13px 15px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+
+.car-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.car-btn {
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 10px 11px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.car-btn:hover {
+  border-color: rgba(74, 222, 128, 0.55);
+  transform: translateY(-1px);
+}
+
+.car-btn.active {
+  border-color: var(--gta-green);
+  background: rgba(74, 222, 128, 0.15);
+}
+
+.car-btn-name {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.car-btn-class {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.stat-row:last-child {
+  margin-bottom: 0;
+}
+
+.stat-name {
+  width: 78px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.25s ease;
+}
+
+.stat-val {
+  width: 32px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--gta-green);
+  transform: scale(1.1);
+}
+
+.pill-group {
+  display: flex;
+  gap: 7px;
+}
+
+.pill-btn {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  background: var(--gta-green);
+  color: #090b10;
+  border-color: #86efac;
+}
+
+.start-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #05120a;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(34, 197, 94, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.menu-right-badge {
+  align-self: flex-end;
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  max-width: 330px;
+  line-height: 1.6;
+  pointer-events: auto;
+}
+
+.menu-right-badge strong {
+  color: var(--text-main);
+}
+
+/* ---------- IN-GAME GTA V HUD ---------- */
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Top-Left Notification Feed (GTA style) */
+.hud-top-left {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 320px;
+}
+
+.gta-feed-box {
+  background: rgba(8, 10, 15, 0.78);
+  border-left: 3px solid var(--gta-blue);
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #e2e8f0;
+  backdrop-filter: blur(6px);
+}
+
+.gta-feed-box strong {
+  color: #ffffff;
+}
+
+.hud-mini-controls {
+  background: rgba(8, 10, 15, 0.65);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hud-mini-controls span {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Top-Center Radio Banner */
+.radio-toast {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 11, 17, 0.86);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-bright);
+  padding: 7px 18px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.radio-toast-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: var(--accent-bright);
+}
+
+.radio-toast-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Top-Right GTA Cash, Wanted Stars & Race Telemetry */
+.hud-top-right {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.wanted-stars {
+  display: flex;
+  gap: 5px;
+  font-size: 24px;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.star {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.star.active {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.wanted-stars.flashing-red .star.active {
+  color: #ef4444;
+  text-shadow: 0 0 14px #ef4444;
+}
+
+.wanted-stars.flashing-blue .star.active {
+  color: #3b82f6;
+  text-shadow: 0 0 14px #3b82f6;
+}
+
+.gta-cash {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gta-green);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.race-pos-box {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-right: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+
+.pos-big {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--accent-bright);
+  line-height: 1;
+}
+
+/* Bottom-Left Rectangular GTA V Radar + 3 Status Bars */
+.gta-radar-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 244px;
+  background: rgba(8, 10, 15, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+}
+
+#radar-canvas {
+  display: block;
+  width: 240px;
+  height: 142px;
+  background: #0d121a;
+}
+
+.gta-radar-bars {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  background: #06080c;
+}
+
+.gta-bar-bg {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.gta-bar-health {
+  height: 100%;
+  background: var(--gta-green);
+  width: 100%;
+}
+
+.gta-bar-armor {
+  height: 100%;
+  background: var(--gta-blue);
+  width: 100%;
+}
+
+.gta-bar-special {
+  height: 100%;
+  background: var(--gta-yellow);
+  width: 100%;
+}
+
+/* Bottom-Right GTA Street Name & Speedometer */
+.hud-bottom-right {
+  position: absolute;
+  bottom: 20px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.gta-street-banner {
+  text-align: right;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+}
+
+.street-name {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.district-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--gta-yellow);
+  text-transform: uppercase;
+}
+
+.speedo-box {
+  width: 236px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+
+.speedo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.speed-num {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.gear-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid var(--gta-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--gta-yellow);
+}
+
+.rpm-track {
+  margin-top: 8px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.rpm-fill {
+  height: 100%;
+  width: 15%;
+  background: linear-gradient(90deg, #22c55e 0%, #eab308 68%, #ef4444 100%);
+}
+
+/* ---------- GTA RADIO WHEEL ---------- */
+#radio-wheel {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(5, 7, 12, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-panel {
+  width: 440px;
+  max-width: 92vw;
+  background: rgba(10, 14, 22, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.wheel-title {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.wheel-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-station-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  padding: 11px 14px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.radio-station-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: var(--accent-bright);
+}
+
+/* ---------- FULL-SCREEN LA GPS MAP MODAL ---------- */
+#map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  background: rgba(7, 10, 16, 0.94);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.map-title {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.map-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#full-map-canvas {
+  flex: 1;
+  width: 100%;
+  background: #0c1118;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: crosshair;
+}
+
+/* Center Banner */
+#center-banner {
+  position: fixed;
+  top: 24%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.countdown-text {
+  font-size: 64px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9), 0 0 22px rgba(74, 222, 128, 0.65);
+  letter-spacing: 3px;
+}
+
+.sub-banner {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--accent-bright);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* Pause Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(5, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 440px;
+  max-width: 92vw;
+  background: rgba(15, 19, 28, 0.96);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.modal-title {
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.modal-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-secondary {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-weight: 700;
+  cursor: pointer;
+}

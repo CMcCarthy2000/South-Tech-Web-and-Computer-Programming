@@ -1,0 +1,28 @@
+
+<script>
+    function complete() {
+        // its taco tuesday
+            let emp = document.getElementById("employee").value;
+            let job = document.getElementById("job").value;
+            let years = document.getElementById("years").value;
+            years = parseInt(years);
+            let bonus = years * 100;
+            document.getElementById("work").innerHTML = job;
+            document.getElementById("output").innerHTML = "You earned a bonus of " + bonus + "!";
+    }
+</script>
+
+<body>
+    <h1>Work Information</h1>
+    <p>Enter Employee Name: <input type="text" id="employee"></p>
+    <p>Enter Current Job: <input type="text" id="job"></p>
+    <p>Enter Years of Employment: <input type="text" id="years"></p>
+    <button onclick="complete()">Complete</button>
+
+    <ul>
+        <li>World Wide Technology</li>
+        <li>Boeing</li>
+        <li id="work"></li>
+    </ul>
+    <p id="output"></p>
+</body>

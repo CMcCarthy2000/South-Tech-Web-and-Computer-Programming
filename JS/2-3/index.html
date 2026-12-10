@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2-3</title>
+</head>
+<body>
+
+  <h1>My Mad Lib Story</h1>
+  <p id="story"></p>
+
+  <script>
+    // Prompt the user for at least 10 words and store them in variables
+    let personName = prompt("Enter a person's name:");
+    let adjective1 = prompt("Enter an adjective:");
+    let color = prompt("Enter a color:");
+    let animal = prompt("Enter an animal:");
+    let place = prompt("Enter a place:");
+    let verbEndingInIng = prompt("Enter a verb ending in -ing:");
+    let food = prompt("Enter a type of food:");
+    let number = prompt("Enter a number:");
+    let nounPlural = prompt("Enter a plural noun:");
+    let adjective2 = prompt("Enter another adjective:");
+
+    let finishedStory = "It was a " + adjective1 + " day when " + personName + 
+    " walked out into the street. The sky was a deep " + color + ", and " + personName + 
+    " was walking his new pet " + animal + ". Suddenly, the " + animal + 
+    " saw a giant " + food + " floating near the " + place + ". Without thinking, " + 
+    personName + " started " + verbEndingInIng + " as fast as possible! Along the way, they tripped over " + 
+    number + " " + nounPlural + ", which made the whole adventure completely " + adjective2 + ".";
+
+    document.getElementById("story").innerHTML = finishedStory;
+  </script>
+
+</body>
+</html>

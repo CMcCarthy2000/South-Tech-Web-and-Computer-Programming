@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weighted Average</title>
+</head>
+<body>
+
+  <h1>Weighted Average</h1>
+
+  <script>
+    function getScore(category) {
+      let score = prompt("Enter your " + category + " average (0-100):");
+      while (score === null || score.trim() === "" || isNaN(Number(score)) ||
+        Number(score) < 0 || Number(score) > 100) {
+        score = prompt("Please enter a number from 0 to 100 for " + category + ":");
+      }
+      return Number(score);
+    }
+
+    let homework = getScore("homework");
+    let projects = getScore("projects");
+    let quizzes = getScore("quizzes");
+    let exams = getScore("exams");
+    let finalExam = getScore("final exam");
+
+    let finalGrade = homework * 0.10 + projects * 0.35 + quizzes * 0.10 +
+      exams * 0.30 + finalExam * 0.15;
+
+    document.write("<p>Homework (10%): " + homework + "</p>");
+    document.write("<p>Projects (35%): " + projects + "</p>");
+    document.write("<p>Quizzes (10%): " + quizzes + "</p>");
+    document.write("<p>Exams (30%): " + exams + "</p>");
+    document.write("<p>Final Exam (15%): " + finalExam + "</p>");
+    document.write("<h2>Final Grade: " + finalGrade.toFixed(2) + "%</h2>");
+  </script>
+
+</body>
+</html>

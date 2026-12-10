@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>River Falls Home Cost Estimator</title>
+</head>
+<body>
+
+  <h1>River Falls Home Cost Estimator</h1>
+  <p>Enter the number of bedrooms, bathrooms, and cars the garage will hold when prompted.</p>
+
+  <h2>Home Pricing</h2>
+  <p>Base cost of house: $50,000</p>
+  <p>Cost per bedroom: $17,000</p>
+  <p>Cost per bathroom: $12,500</p>
+  <p>Cost per garage car space: $6,000</p>
+
+  <h2>Estimated Cost</h2>
+  <p id="pricing"></p>
+
+  <script>
+    let bedrooms = parseInt(prompt("How many bedrooms?"));
+    let bathrooms = parseInt(prompt("How many bathrooms?"));
+    let garageCars = parseInt(prompt("How many cars will the garage hold?"));
+
+    let bedroomCost = bedrooms * 17000;
+    let bathroomCost = bathrooms * 12500;
+    let garageCost = garageCars * 6000;
+    let totalCost = 50000 + bedroomCost + bathroomCost + garageCost;
+
+    document.getElementById("pricing").innerHTML =
+      "Base cost of house: $" + 50000 + "" +
+      "Bedroom cost (" + bedrooms + " x $17,000): $" + bedroomCost + "" +
+      "Bathroom cost (" + bathrooms + " x $12,500): $" + bathroomCost + "" +
+      "Garage cost (" + garageCars + " x $6,000): $" + garageCost + "" +
+      "Total: $" + totalCost + "";
+  </script>
+
+</body>
+</html>
